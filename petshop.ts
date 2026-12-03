@@ -134,6 +134,7 @@ class itemAnimal {
 class Registro {
     private _itensAnimal: itemAnimal[] = [];
     private _tutorResponsavel: Tutor;
+    private _dataRegistro: Date;
 
     constructor(
         tutorResponsavel: Tutor
@@ -141,6 +142,7 @@ class Registro {
 
         this._tutorResponsavel = tutorResponsavel;
         this._itensAnimal = [];
+        this._dataRegistro = new Date();
     }
 
     public get itensAnimal(): itemAnimal[] {
@@ -195,6 +197,12 @@ class Registro {
         
         let valorTotal = this.calcularTotal();
         console.log("Valor Total: ", valorTotal.toFixed(2))
+        let dia = this._dataRegistro.getDay();
+        let mes = this._dataRegistro.getMonth();
+        let ano = this._dataRegistro.getFullYear();
+        console.log("Data do registro: ", `${dia} / ${mes} / ${ano}`)
+
+        
 
     }
 
@@ -214,9 +222,12 @@ const grande: Porte = new Porte("grande", 60)
 const Maria: Tutor = new Tutor("Maria ", "(86) 0000-000");
 const Max: Animal = new Animal("Max", pequeno );
 const Bob: Animal = new Animal("Bob", grande);
+const lola: Animal = new Animal("Lola", medio);
+
 const registro1: Registro = new Registro(Maria);
 
 
 registro1.adicionar(Max, banho);
 registro1.adicionar(Bob, tosa);
+registro1.adicionar(lola, hidratacao);
 registro1.mostrarTabela();
