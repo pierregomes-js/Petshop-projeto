@@ -200,7 +200,7 @@ class Registro {
         let dia = this._dataRegistro.getDay();
         let mes = this._dataRegistro.getMonth();
         let ano = this._dataRegistro.getFullYear();
-        console.log("Data do registro: ", `${dia-1} / ${mes} / ${ano}`)
+        console.log("Data do registro: ", `${dia-1} / ${mes+1} / ${ano}`)
 
         
 
